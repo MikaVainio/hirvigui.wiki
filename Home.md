@@ -10,7 +10,7 @@ PyQT5 asennetaan komennolla `pip install PyQt5`.
 Tietokantayhteydet muodostetaan **Psycopg2**-kirjaston avulla. Se asennetaan komennolla `pip install psycopg2`.
 
 ## Tietokannan valmistelu sovelluskehitykseen
-Tietokantapalvelimen pääkäyttötunnusta voi käyttää sovelluksen testaamiseen, mutta tuotantojärjestelmissä ei koskaan käytetä pääkäyttän `postgres`-tunnusta, vaan sovellusta käytetään joko henkilökohtaisella tunnuksella tai sitten sovellusta varten tehdään oma käyttäjätunnus. Tunnuksen voi luoda vaikkapa **PGAdmin**-sovelluksessa. Seuraavassa skriptissä näkyy tunnuksen tiedot:
+Tietokantapalvelimen pääkäyttötunnusta voi käyttää sovelluksen testaamiseen, mutta tuotantojärjestelmissä ei koskaan käytetä pääkäyttän `postgres`-tunnusta, vaan sovellusta käytetään joko henkilökohtaisella tunnuksella tai sitten sovellusta varten tehdään oma käyttäjätunnus. Tunnuksen voi luoda vaikkapa **PGAdmin**-sovelluksessa. Seuraavassa SQL-skriptissä näkyy tunnuksen tiedot:
 
 ```sql
 CREATE ROLE sovellus WITH
@@ -23,5 +23,39 @@ CREATE ROLE sovellus WITH
 	CONNECTION LIMIT -1
 	PASSWORD 'Q2werty';
 COMMENT ON ROLE sovellus IS 'Esimerkki sovellusta varten luodusta käyttäjätunnuksesta';
+```
+Tietokantaajurien toiminnan testaamista varten voi luoda pienen tietokannan ennen kuin lähdetään luomaan koodia varsinaiseen tuotantotietokantaan.
+Seuraavassa SQL-skriptissä on tietokannan luomisessa käytetyt komennot:
 
+```sql
+CREATE DATABASE psycotesti
+    WITH 
+    OWNER = sovellus
+    ENCODING = 'WIN1252'
+    LC_COLLATE = 'Finnish_Finland.1252'
+    LC_CTYPE = 'Finnish_Finland.1252'
+    TABLESPACE = pg_default
+    CONNECTION LIMIT = -1;
+```
+Tietokannan omistajaksi, jolla on tietokantaan kaikki oikeudet, on asetettu edellisessä vaiheessa luotu `sovellus`-käyttäjä.
+
+Varsinaisten testien suorittamista varten tietokantaan on luotu `person`-taulu, jonka rakenne ilmenee seuraavasta SQL-skriptistä
+```sql
+CREATE TABLE public.person
+(
+    id integer NOT NULL DEFAULT nextval('person_id_seq'::regclass),
+    etunimi character varying(20) COLLATE pg_catalog."default" NOT NULL,
+    sukunimi character varying(20) COLLATE pg_catalog."default" NOT NULL,
+    tehopisteet integer,
+    CONSTRAINT person_pkey PRIMARY KEY (id)
+)
+WITH (
+    OIDS = FALSE
+)
+TABLESPACE pg_default;
+
+ALTER TABLE public.person
+    OWNER to sovellus;
+COMMENT ON TABLE public.person
+    IS 'Esimerkkitaulu psycopg2-ajurien testaamiseen';
 ```
