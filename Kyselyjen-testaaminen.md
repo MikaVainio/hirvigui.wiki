@@ -3,6 +3,8 @@ Testaamista varten `person`-tauluun on syötetty PGAdmin-liitymästä seuraavat 
 
 ![image](https://user-images.githubusercontent.com/24242044/197494098-164a14db-ddaf-4152-91ad-4dcc47bc3deb.png)
 
+Kyselyissä hyödynnetään ns. **kursoria**. Se toimii viittauksena SQL-kyselyn tulosjoukkoon, josta voidaan lukea yksittäinen rivi, useita rivejä tai kaikki rivit. Kursori ylläpitää tietoa käsitellyistä (luetuista) riveistä. Sen avulla on mahdollista lukea suuria tietomääriä sisältäviä tauluja sopivan kokoisissa osissa. Seuraavissa koodiesimerkeissä on kuvattu yleisimmät **fetch**-metodien käyttötapaukset
+
 ## Useita rivejä sisältävä tulosjoukko
 Seuraavassa esimerkissä luetaan kaikki `person`-taulun rivit ja sarakkeet käyttämällä kursorin `fetchall`-metodia
 
@@ -66,4 +68,13 @@ Kyselyn tulosjoukko näyttää seuraavalta:
 ```
 Ensimmäiset 2 tietuetta [(1, 'Tuomas', 'Suutari', 100), (2, 'Mari', 'Lounavaara', 90)]
 Seuraavat 2 tietuetta [(3, 'Mika', 'Vainio', 20)]
+```
+Jos halutaan lukea taulua rivi riviltä, voidaan käyttää `fetchone()`-metodia:
+```sql
+# Execute a command to get rows from the person table row by row 
+cursor.execute("SELECT * FROM person")
+record1 = cursor.fetchone()
+print("Ensimmäinen rivi", record1)
+record2 = cursor.fetchone()
+print("Toinen rivi", record2)
 ```
