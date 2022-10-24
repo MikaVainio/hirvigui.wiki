@@ -50,3 +50,20 @@ finally:
 Kyselyn tulosjoukko näyttää tulostettuna seuraavalta:
 
 `[(1, 'Tuomas', 'Suutari', 100), (2, 'Mari', 'Lounavaara', 90), (3, 'Mika', 'Vainio', 20)]`
+
+Tulosjoukko on lista, jonka jäseninä on monikko (tuple).
+
+Jos halutaan rajoittaa tulosjoukon kokoa, voidaan käyttää `fetchmany()`-metodia. Sen argumentiksi annetaan haluttu tietuemäärä.
+
+```sql
+# Get records from the cursor limiting number of rows to 2 at the time
+records = cursor.fetchmany(2)
+print("Ensimmäiset 2 tietuetta", records)
+records = cursor.fetchmany(2)
+print("Seuraavat 2 tietuetta", records)
+```
+Kyselyn tulosjoukko näyttää seuraavalta:
+```
+Ensimmäiset 2 tietuetta [(1, 'Tuomas', 'Suutari', 100), (2, 'Mari', 'Lounavaara', 90)]
+Seuraavat 2 tietuetta [(3, 'Mika', 'Vainio', 20)]
+```
