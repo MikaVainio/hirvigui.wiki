@@ -78,3 +78,8 @@ print("Ensimmäinen rivi", record1)
 record2 = cursor.fetchone()
 print("Toinen rivi", record2)
 ```
+Tulosjoukon tuloste näyttää seuraavalta:
+```
+Ensimmäinen rivi (1, 'Tuomas', 'Suutari', 100)
+Toinen rivi (2, 'Mari', 'Lounavaara', 90)
+```
