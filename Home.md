@@ -8,3 +8,20 @@ PyQT5 asennetaan komennolla `pip install PyQt5`.
 
 ## Psycopg:n asentaminen
 Tietokantayhteydet muodostetaan **Psycopg2**-kirjaston avulla. Se asennetaan komennolla `pip install psycopg2`.
+
+## Tietokannan valmistelu sovelluskehitykseen
+Tietokantapalvelimen pääkäyttötunnusta voi käyttää sovelluksen testaamiseen, mutta tuotantojärjestelmissä ei koskaan käytetä pääkäyttän `postgres`-tunnusta, vaan sovellusta käytetään joko henkilökohtaisella tunnuksella tai sitten sovellusta varten tehdään oma käyttäjätunnus. Tunnuksen voi luoda vaikkapa **PGAdmin**-sovelluksessa. Seuraavassa skriptissä näkyy tunnuksen tiedot:
+
+```sql
+CREATE ROLE sovellus WITH
+	LOGIN
+	NOSUPERUSER
+	NOCREATEDB
+	NOCREATEROLE
+	INHERIT
+	NOREPLICATION
+	CONNECTION LIMIT -1
+	PASSWORD 'Q2werty';
+COMMENT ON ROLE sovellus IS 'Esimerkki sovellusta varten luodusta käyttäjätunnuksesta';
+
+```
