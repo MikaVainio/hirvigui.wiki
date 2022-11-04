@@ -41,7 +41,9 @@ CREATE DATABASE psycotesti
 ```
 Tietokannan omistajaksi, jolla on tietokantaan kaikki oikeudet, on asetettu edellisessä vaiheessa luotu `sovellus`-käyttäjä.
 
-Varsinaisten testien suorittamista varten tietokantaan on luotu `person`-taulu, jonka rakenne ilmenee seuraavasta SQL-skriptistä
+> :warning: Merkistökoodauksen (`ENCODING`) arvona esimerkissä on `WIN1252`. Se on tehty koneella, jossa on suomenkielinen Windows. Koulun virtuaalikoneissa taas on kieliversion on `EN-US`. Tämä saattaa aiheuttaa skandinaavisten aakkosten häviämisen datasta. Tästä syystä repositoriossa on tietokannoista yleensä 2 erilaista varmuuskopiota: toisessa merkistökoodaus `ENCODING = 'WIN1252'` ja toisessa `ENCODING = 'UTF8'`
+Varsinaisten testien suorittamista varten tietokantaan on luotu `person`-taulu, jonka rakenne ilmenee seuraavasta SQL-skriptistä.
+
 ```sql
 CREATE TABLE public.person
 (
