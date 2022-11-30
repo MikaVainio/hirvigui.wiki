@@ -1,6 +1,64 @@
 # Kaaviot
 
-![image](https://user-images.githubusercontent.com/24242044/204797759-32e0e48b-f41f-446c-828e-ffff88532948.png)
+```python
+import plotly.graph_objects as charts
+
+# Labels for the sankey chart (from a view)
+sourceLabels = ['Hirvi', 'Peura']
+targetLabels = ['Ryhmä 1', 'Ryhmä 2', 'Ryhmä 3']
+labels = sourceLabels + targetLabels
+print(labels)
+
+# Data from the database view
+dBdata = [('Hirvi', 'Ryhmä 1', 100),
+    ('Hirvi', 'Ryhmä 2', 200),
+    ('Hirvi', 'Ryhmä 3', 100),
+    ('Peura', 'Ryhmä 2', 50)
+    ]
+
+sourceColors = ['rgba(128, 128, 128, 0.75)', 'rgba(150, 50, 128, 0.75)' ]
+rows = len(dBdata)
+print(rows)
+# Empty lists for label indexses and values
+sankeySources = []
+sankeyTargets = []
+sankeyValues = []
+
+# Create Indexes for sankey chart
+for row in dBdata:
+    tupleSource = row[0]
+    tupleTarget = row[1]
+    tupleValue = row[2]
+    sourceIx = labels.index(tupleSource)
+    targetIx = labels.index(tupleTarget)
+    sankeySources.append(sourceIx)
+    sankeyTargets.append(targetIx)
+    sankeyValues.append(tupleValue)
+
+print(sankeySources)
+
+figure = charts.Figure(data=[charts.Sankey(
+    node = dict(
+      pad = 15,
+      thickness = 20,
+      line = dict(color = "black", width = 0.5),
+      label = labels,
+      color = ['rgba(128, 128, 128, 1)', 'burlyWood']
+    ),
+    link = dict(
+      source = sankeySources, # indices correspond to labels, eg A1, A2, A1, B1, ...
+      target = sankeyTargets,
+      value = sankeyValues,
+      color = ['rgba(255,255,0,100)', "burlywood", "teal"]
+  ))])
+
+figure.update_layout(title_text="Lihanjakotilanne", font_size=24)
+figure.show()
+
+
+```
+
+![image](https://user-images.githubusercontent.com/24242044/204810034-5a683857-0785-416a-9026-30ced20fef85.png)
 
 
 Kirjastosta on vaikea saada tietoa siitä, miten värejä kuuluisi käyttää. Myöskaan `docstring`-ohje ei kerro värien käytöstä. Virheimoitukset on kuitenkin koodattu huolellisesti ja soveltuvat arvot selviävät, kun kirjoittaa esim. vihreellisen värin nimen ja saa aikaan virhetilanteen:
